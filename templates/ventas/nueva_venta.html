@@ -1,0 +1,81 @@
+<h1>Nueva venta</h1>
+
+{% if messages %}
+  <ul>
+    {% for m in messages %}<li>{{ m }}</li>{% endfor %}
+  </ul>
+{% endif %}
+
+<form method="get">
+  <input type="text" name="q" value="{{ busqueda }}" placeholder="Buscar producto o servicio">
+  <button type="submit">Buscar</button>
+</form>
+
+<h2>Productos</h2>
+<table border="1">
+  {% for p in productos %}
+    <tr>
+      <td>{{ p.nombre }}</td>
+      <td>${{ p.precio_venta }}</td>
+      <td>Existencias: {{ p.existencias }}</td>
+      <td>
+        <form method="post" action="{% url 'agregar_al_carrito' %}">
+          {% csrf_token %}
+          <input type="hidden" name="tipo" value="producto">
+          <input type="hidden" name="id" value="{{ p.id }}">
+          <input type="number" name="cantidad" value="1" min="0.01" step="0.01">
+          <button type="submit">Agregar</button>
+        </form>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td>Sin resultados.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Servicios</h2>
+<table border="1">
+  {% for s in servicios %}
+    <tr>
+      <td>{{ s.nombre }}</td>
+      <td>${{ s.precio }}</td>
+      <td>
+        <form method="post" action="{% url 'agregar_al_carrito' %}">
+          {% csrf_token %}
+          <input type="hidden" name="tipo" value="servicio">
+          <input type="hidden" name="id" value="{{ s.id }}">
+          <input type="number" name="cantidad" value="1" min="0.01" step="0.01">
+          <button type="submit">Agregar</button>
+        </form>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td>Sin resultados.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Carrito</h2>
+<table border="1">
+  {% for r in renglones %}
+    <tr>
+      <td>{{ r.nombre }}</td>
+      <td>{{ r.cantidad }} × ${{ r.precio }}</td>
+      <td>${{ r.subtotal }}</td>
+      <td>
+        <form method="post" action="{% url 'quitar_del_carrito' r.indice %}">
+          {% csrf_token %}
+          <button type="submit">Quitar</button>
+        </form>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td>Tu carrito está vacío.</td></tr>
+  {% endfor %}
+</table>
+
+<p><strong>Total: ${{ total }}</strong></p>
+
+<a href="{% url 'inicio' %}">Volver al inicio</a>
+<input type="number" name="cantidad" value="1" autocomplete="off"
+       min="{% if p.unidad_venta == 'Unidad' %}1{% else %}0.01{% endif %}"
+       step="{% if p.unidad_venta == 'Unidad' %}1{% else %}0.01{% endif %}">

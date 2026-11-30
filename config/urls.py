@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import path
 from inventario.views import lista_productos
+from ventas import views as ventas_views
 
 from cuentas.views import inicio
 
@@ -27,4 +28,7 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('', inicio, name='inicio'),
         path('productos/', lista_productos, name='productos'),
+            path('ventas/nueva/', ventas_views.nueva_venta, name='nueva_venta'),
+    path('ventas/carrito/agregar/', ventas_views.agregar_al_carrito, name='agregar_al_carrito'),
+    path('ventas/carrito/quitar/<int:indice>/', ventas_views.quitar_del_carrito, name='quitar_del_carrito'),
 ]
