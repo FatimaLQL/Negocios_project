@@ -1,7 +1,42 @@
-<h1>Iniciar sesión</h1>
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión | NegocioPro</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+  <main class="tarjeta">
+    <h1>NegocioPro</h1>
+    <p class="subtitulo">Inicia sesión en tu cuenta</p>
 
-<form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Entrar</button>
-</form>
+    <form method="post">
+      {% csrf_token %}
+
+      {% if form.errors %}
+        <p class="error">Correo o contraseña incorrectos.</p>
+      {% endif %}
+
+      <label for="id_username">Correo electrónico</label>
+      <input type="text" name="username" id="id_username"
+             placeholder="ejemplo@correo.com"
+             value="{{ form.username.value|default:'' }}" autofocus>
+
+      <label for="id_password">Contraseña</label>
+      <div class="campo-clave">
+        <input type="password" name="password" id="id_password"
+               placeholder="Ingresa tu contraseña">
+        <button type="button" class="ojo" aria-label="Mostrar contraseña">👁</button>
+      </div>
+
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <p class="enlace">¿No tienes cuenta? <a href="{% url 'registro' %}">Registra tu negocio</a></p>
+  </main>
+
+  <script src="{% static 'js/clave.js' %}"></script>
+</body>
+</html>

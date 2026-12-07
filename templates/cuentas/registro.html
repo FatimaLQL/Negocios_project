@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar negocio | NegocioPro</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+  <main class="tarjeta">
+    <h1>NegocioPro</h1>
+    <p class="subtitulo">Registra tu negocio</p>
+
+    <form method="post">
+      {% csrf_token %}
+
+      <label for="id_nombre_negocio">Nombre del negocio</label>
+      <input type="text" name="nombre_negocio" id="id_nombre_negocio"
+             value="{{ form.nombre_negocio.value|default:'' }}" required>
+      {% for e in form.nombre_negocio.errors %}<p class="error">{{ e }}</p>{% endfor %}
+
+            <label for="id_giro">Tipo de negocio</label>
+            {{ form.giro }}
+
+      <label for="id_telefono">Teléfono</label>
+      <input type="text" name="telefono" id="id_telefono"
+             value="{{ form.telefono.value|default:'' }}">
+
+      <label for="id_nombre">Tu nombre</label>
+      <input type="text" name="nombre" id="id_nombre"
+             value="{{ form.nombre.value|default:'' }}" required>
+
+      <label for="id_email">Correo electrónico</label>
+      <input type="email" name="email" id="id_email"
+             placeholder="ejemplo@correo.com"
+             value="{{ form.email.value|default:'' }}" required>
+      {% for e in form.email.errors %}<p class="error">{{ e }}</p>{% endfor %}
+
+            <label for="id_password1">Contraseña</label>
+      <div class="campo-clave">
+        <input type="password" name="password1" id="id_password1" required>
+        <button type="button" class="ojo" aria-label="Mostrar contraseña">👁</button>
+      </div>
+      {% for e in form.password1.errors %}<p class="error">{{ e }}</p>{% endfor %}
+
+      <label for="id_password2">Confirmar contraseña</label>
+      <div class="campo-clave">
+        <input type="password" name="password2" id="id_password2" required>
+        <button type="button" class="ojo" aria-label="Mostrar contraseña">👁</button>
+      </div>
+      {% for e in form.password2.errors %}<p class="error">{{ e }}</p>{% endfor %}
+
+      <button type="submit">Registrar negocio</button>
+    </form>
+
+    <p class="enlace">¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p>
+  </main>
+    <script src="{% static 'js/clave.js' %}"></script>
+</body>
+</html>

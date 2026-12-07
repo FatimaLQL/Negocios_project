@@ -1,0 +1,74 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eceae4;
+  font-family: Arial, sans-serif;
+}
+
+.tarjeta {
+  background: #f7f6f2;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 { text-align: center; margin: 0 0 6px; font-size: 24px; }
+
+.subtitulo { text-align: center; color: #777; margin: 0 0 28px; font-size: 14px; }
+
+label { display: block; font-weight: bold; margin: 16px 0 6px; font-size: 14px; }
+
+.enlace { text-align: center;
+     font-size: 14px;
+      margin: 20px 0 0;
+       color: #777; }
+.enlace a { color: #4b7a68;
+     text-decoration: none;
+      font-weight: bold; }
+
+button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 11px;
+  background: #4b7a68;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover { background: #3e6657; }
+
+.error { color: #b3261e; font-size: 14px; margin: 0; }
+input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  background: white;
+}
+.campo-clave { position: relative; }
+.campo-clave input { padding-right: 44px; }
+
+.ojo {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  margin: 0;
+  padding: 6px 8px;
+  background: transparent;
+  color: #555;
+  font-size: 16px;
+}
+.ojo:hover { background: transparent; }
