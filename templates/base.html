@@ -4,17 +4,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}NegocioPro{% endblock %}</title>
+   <title>{% block title %}Global Business{% endblock %}</title>
+  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=2">
 </head>
 <body>
 <div class="app">
 
   <aside class="sidebar">
-    <div class="marca">
-      <div class="marca-icono"><i class="fa-solid fa-store"></i></div>
-      <div><strong>NegocioPro</strong><small>Sistema de gestión</small></div>
+        <div class="marca">
+      <img src="{% static 'img/logo.svg' %}" alt="Global Business" class="logo">
+      <div><strong>Global Business</strong><small>Sistema de gestión</small></div>
     </div>
 
     <p class="menu-titulo">MENÚ PRINCIPAL</p>
@@ -45,8 +46,13 @@
     {% endif %}
 
     <div class="usuario">
-      <strong>{{ user.get_full_name|default:user.username }}</strong>
-      <small>{{ user.rol|default:'Sin rol' }}</small>
+      <div class="usuario-datos">
+        <span class="avatar">{{ user.first_name|default:user.username|slice:":1"|upper }}</span>
+        <div>
+          <strong>{{ user.get_full_name|default:user.username }}</strong>
+          <small>{{ user.rol|default:'Sin rol' }}</small>
+        </div>
+      </div>
       <form method="post" action="{% url 'logout' %}">
         {% csrf_token %}
         <button type="submit">Cerrar sesión</button>
@@ -66,4 +72,5 @@
 
 </div>
 </body>
+
 </html>

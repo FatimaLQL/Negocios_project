@@ -1,13 +1,78 @@
-<h1>Sistema de punto de venta</h1>
+{% extends 'base.html' %}
+{% block title %}Inicio | Global Business{% endblock %}
+{% block seccion %}Inicio{% endblock %}
 
-<p>
-  Usuario: {{ user.username }} |
-  Negocio: {{ user.negocio|default:"(administrador general)" }} |
-  Rol: {{ user.rol|default:"-" }}
-</p>
-<p><a href="{% url 'productos' %}">Productos</a></p>
-<p><a href="{% url 'nueva_venta' %}">Nueva venta</a></p>
-<form method="post" action="{% url 'logout' %}">
-  {% csrf_token %}
-  <button type="submit">Cerrar sesión</button>
-</form>
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>¡Bienvenido, {{ user.negocio.nombre|default:user.username }}!</h1>
+    <p class="sub">Este es el resumen general de tu negocio.</p>
+  </div>
+  <a href="{% url 'nueva_venta' %}" class="boton"><i class="fa-solid fa-plus"></i> Nueva venta</a>
+</div>
+
+<section class="tarjetas">
+  <article class="tarjeta-dato">
+    <div class="tarjeta-top">
+      <div class="icono verde"><i class="fa-solid fa-money-bill-wave"></i></div>
+      <span class="pill verde">Hoy</span>
+    </div>
+    <span class="etiqueta">Ventas del día</span>
+    <strong>${{ ventas_hoy|floatformat:2 }}</strong>
+  </article>
+  <article class="tarjeta-dato">
+    <div class="icono azul"><i class="fa-solid fa-box"></i></div>
+    <span class="etiqueta">Productos registrados</span>
+    <strong>{{ total_productos }}</strong>
+  </article>
+  <article class="tarjeta-dato">
+    <div class="icono morado"><i class="fa-solid fa-user-group"></i></div>
+    <span class="etiqueta">Clientes registrados</span>
+    <strong>{{ total_clientes }}</strong>
+  </article>
+  <article class="tarjeta-dato">
+    <div class="tarjeta-top">
+      <div class="icono naranja"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      {% if total_stock_bajo %}<span class="pill naranja">Revisar</span>{% endif %}
+    </div>
+    <span class="etiqueta">Productos con stock bajo</span>
+    <strong>{{ total_stock_bajo }}</strong>
+  </article>
+</section>
+
+<section class="paneles">
+  <div class="panel">
+    <h2>Ventas recientes</h2>
+    <table>
+      <thead>
+        <tr><th>Venta</th><th>Cliente</th><th>Total</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        {% for v in ventas_recientes %}
+        <tr>
+          <td>#V{{ v.folio }}</td>
+          <td>{{ v.cliente|default:'Cliente general' }}</td>
+          <td>${{ v.total|floatformat:2 }}</td>
+          <td><span class="badge {{ v.estado }}">{{ v.get_estado_display }}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="vacio">Aún no hay ventas registradas.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Alertas de inventario</h2>
+    {% for p in alertas %}
+    <div class="alerta">
+      <span class="badge aviso">Stock bajo</span>
+      <strong>{{ p.nombre }}</strong>
+      <small>Existencias: {{ p.existencias|floatformat:"-2" }} {{ p.unidad_venta }} | Mínimo: {{ p.stock_minimo|floatformat:"-2" }}</small>
+    </div>
+    {% empty %}
+    <p class="vacio">Todo en orden, no hay productos con stock bajo.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

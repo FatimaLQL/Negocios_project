@@ -72,3 +72,5 @@ input, select {
   font-size: 16px;
 }
 .ojo:hover { background: transparent; }
+
+.logo-login { display: block; width: 56px; height: 56px; margin: 0 auto 10px; }
