@@ -124,3 +124,16 @@ button.boton { border: none; cursor: pointer; font-family: inherit; }
 .modal-x { background: none; border: none; font-size: 26px; line-height: 1; cursor: pointer; color: #6b7b82; }
 .modal-x:hover { color: #1f2d33; }
 .panel .modal-x { display: none; }
+
+.boton.rojo { background: #c0392b; }
+.boton.rojo:hover { background: #a5301f; }
+.confirmar-texto { line-height: 1.6; color: #3a4a50; margin: 0 0 6px; font-size: 14px; }
+
+.badge.inactivo { background: #eceff1; color: #6b7b82; }
+
+.enlace-tarjeta { text-decoration: none; color: inherit; }
+.enlace-tarjeta:hover { border-color: #1a8f7e; }
+
+.boton-chico { padding: 6px 12px; background: #fff; color: #1f2d33; border: 1px solid #dfe6e9;
+  border-radius: 8px; cursor: pointer; font-size: 13px; font-family: inherit; }
+.boton-chico:hover { background: #f3f6f7; }

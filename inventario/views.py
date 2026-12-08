@@ -81,3 +81,40 @@ def editar_producto(request, pk):
     plantilla = ('inventario/_form_producto.html' if _es_ajax(request)
                  else 'inventario/form_producto.html')
     return render(request, plantilla, {'form': form, 'titulo': 'Editar producto'})
+
+
+@login_required
+def desactivar_producto(request, pk):
+    producto = get_object_or_404(
+        Producto, pk=pk, negocio=request.user.negocio, activo=True)
+    if request.method == 'POST':
+        producto.activo = False
+        producto.save(update_fields=['activo'])
+        messages.success(request, f'Producto «{producto.nombre}» desactivado.')
+        if _es_ajax(request):
+            return JsonResponse({'ok': True})
+        return redirect('productos')
+    if not _es_ajax(request):
+        return redirect('productos')
+    return render(request, 'inventario/_confirmar_desactivar.html',
+                  {'producto': producto})
+
+
+@login_required
+def productos_desactivados(request):
+    productos = (Producto.objects
+                 .filter(negocio=request.user.negocio, activo=False)
+                 .select_related('categoria').order_by('nombre'))
+    return render(request, 'inventario/productos_desactivados.html',
+                  {'productos': productos})
+
+
+@login_required
+def reactivar_producto(request, pk):
+    producto = get_object_or_404(
+        Producto, pk=pk, negocio=request.user.negocio, activo=False)
+    if request.method == 'POST':
+        producto.activo = True
+        producto.save(update_fields=['activo'])
+        messages.success(request, f'Producto «{producto.nombre}» reactivado.')
+    return redirect('productos_desactivados')

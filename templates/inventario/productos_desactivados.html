@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Productos desactivados | Global Business{% endblock %}
+{% block seccion %}Productos{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Productos desactivados</h1>
+    <p class="sub">Estos productos no aparecen en tu lista, pero puedes reactivarlos.</p>
+  </div>
+  <a href="{% url 'productos' %}" class="boton gris"><i class="fa-solid fa-arrow-left"></i> Volver a productos</a>
+</div>
+
+<div class="panel">
+  <table>
+    <thead>
+      <tr>
+        <th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th>
+        <th>Existencias</th><th>Estado</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in productos %}
+      <tr>
+        <td>{{ p.codigo|default:'-' }}</td>
+        <td><strong>{{ p.nombre }}</strong></td>
+        <td>{{ p.categoria|default:'Sin categoría' }}</td>
+        <td>${{ p.precio_venta|floatformat:2 }}</td>
+        <td>{{ p.existencias|floatformat:2 }} {{ p.unidad_venta }}</td>
+        <td><span class="badge inactivo">Desactivado</span></td>
+        <td>
+          <form method="post" action="{% url 'reactivar_producto' p.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="boton-chico"><i class="fa-solid fa-rotate-left"></i> Reactivar</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="vacio">No tienes productos desactivados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
