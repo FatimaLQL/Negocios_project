@@ -1,0 +1,26 @@
+<div class="modal-cabecera">
+  <h2>{{ titulo }}</h2>
+  <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">&times;</button>
+</div>
+
+<form method="post" action="{{ request.path }}" class="formulario" data-modal-form>
+  {% csrf_token %}
+  <div class="campos">
+    {% for campo in form %}
+    <div class="campo {% if campo.name == 'descripcion' %}ancho{% endif %}">
+      <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %} *{% endif %}</label>
+      {{ campo }}
+      {% if campo.name == 'categoria_nombre' %}
+      <datalist id="lista-categorias">
+        {% for c in form.categorias %}<option value="{{ c.nombre }}">{% endfor %}
+      </datalist>
+      {% endif %}
+      {% for e in campo.errors %}<p class="msg-error">{{ e }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="botones">
+    <a href="{% url 'productos' %}" class="boton gris" data-cerrar>Cancelar</a>
+    <button type="submit" class="boton">Guardar</button>
+  </div>
+</form>

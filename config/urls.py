@@ -17,9 +17,10 @@ Including another URLconf
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import path
-from inventario.views import lista_productos
+from inventario.views import editar_producto, lista_productos, nuevo_producto
 from ventas import views as ventas_views
 from cuentas.views import inicio, registro
+
 
 from cuentas.views import inicio
 
@@ -33,4 +34,6 @@ urlpatterns = [
     path('ventas/carrito/agregar/', ventas_views.agregar_al_carrito, name='agregar_al_carrito'),
     path('ventas/carrito/quitar/<int:indice>/', ventas_views.quitar_del_carrito, name='quitar_del_carrito'),
     path('registro/', registro, name='registro'),
+    path('productos/nuevo/', nuevo_producto, name='nuevo_producto'),
+    path('productos/<int:pk>/editar/', editar_producto, name='editar_producto'),
 ]

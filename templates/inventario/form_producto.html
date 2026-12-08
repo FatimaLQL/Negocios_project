@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}{{ titulo }} | Global Business{% endblock %}
+{% block seccion %}Productos{% endblock %}
+
+{% block contenido %}
+<div class="panel">
+  {% include 'inventario/_form_producto.html' %}
+</div>
+{% endblock %}

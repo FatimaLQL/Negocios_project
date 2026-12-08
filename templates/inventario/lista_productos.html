@@ -1,28 +1,71 @@
-<h1>Productos</h1>
+{% extends 'base.html' %}
+{% block title %}Productos | Global Business{% endblock %}
+{% block seccion %}Productos{% endblock %}
 
-<table border="1">
-  <thead>
-    <tr>
-      <th>Código</th>
-      <th>Nombre</th>
-      <th>Categoría</th>
-      <th>Precio</th>
-      <th>Existencias</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for p in productos %}
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Productos</h1>
+    <p class="sub">Administra los productos de tu negocio.</p>
+  </div>
+    <a href="{% url 'nuevo_producto' %}" class="boton" data-modal><i class="fa-solid fa-plus"></i> Nuevo producto</a>
+</div>
+
+<section class="tarjetas">
+  <article class="tarjeta-dato mini">
+    <div class="icono azul"><i class="fa-solid fa-boxes-stacked"></i></div>
+    <div><span class="etiqueta">Total de productos</span><strong>{{ total }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono azul"><i class="fa-solid fa-circle-check"></i></div>
+    <div><span class="etiqueta">Productos activos</span><strong>{{ total_activos }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono azul"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <div><span class="etiqueta">Stock bajo</span><strong>{{ total_stock_bajo }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono azul"><i class="fa-solid fa-box-archive"></i></div>
+    <div><span class="etiqueta">Productos desactivados</span><strong>{{ total_desactivados }}</strong></div>
+  </article>
+</section>
+
+<div class="panel">
+  <form method="get" class="buscador">
+    <input type="text" name="q" value="{{ buscar }}" placeholder="Buscar por código o nombre...">
+  </form>
+
+  <table>
+    <thead>
       <tr>
-        <td>{{ p.codigo|default:"-" }}</td>
-        <td>{{ p.nombre }}</td>
-        <td>{{ p.categoria|default:"-" }}</td>
-        <td>{{ p.precio_venta }}</td>
-        <td>{{ p.existencias }}</td>
+        <th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th>
+        <th>Existencias</th><th>Estado</th><th>Acciones</th>
       </tr>
-    {% empty %}
-      <tr><td colspan="5">No hay productos.</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
-
-<a href="{% url 'inicio' %}">Volver al inicio</a>
+    </thead>
+    <tbody>
+      {% for p in productos %}
+      <tr>
+        <td>{{ p.codigo|default:'-' }}</td>
+        <td><strong>{{ p.nombre }}</strong></td>
+        <td>{{ p.categoria|default:'Sin categoría' }}</td>
+        <td>${{ p.precio_venta|floatformat:2 }}</td>
+        <td>
+          {{ p.existencias|floatformat:2 }} {{ p.unidad_venta }}
+          {% if p.existencias < p.stock_minimo %}<span class="badge aviso">Stock bajo</span>{% endif %}
+                <td><span class="badge activo">Activo</span></td>
+        <td class="acciones">
+          <a href="{% url 'editar_producto' p.pk %}" class="icono-boton" title="Editar" data-modal><i class="fa-solid fa-pen"></i></a>
+          <a href="#" class="icono-boton" title="Desactivar"><i class="fa-solid fa-ban"></i></a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7" class="vacio">
+          No hay productos{% if buscar %} que coincidan con la búsqueda{% endif %}.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
