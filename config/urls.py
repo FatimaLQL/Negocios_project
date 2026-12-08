@@ -38,7 +38,8 @@ urlpatterns = [
     path('registro/', registro, name='registro'),
     path('productos/nuevo/', nuevo_producto, name='nuevo_producto'),
     path('productos/<int:pk>/editar/', editar_producto, name='editar_producto'),
-        path('productos/<int:pk>/desactivar/', desactivar_producto, name='desactivar_producto'),
+    path('productos/<int:pk>/desactivar/', desactivar_producto, name='desactivar_producto'),
     path('productos/desactivados/', productos_desactivados, name='productos_desactivados'),
     path('productos/<int:pk>/reactivar/', reactivar_producto, name='reactivar_producto'),
+    path('ventas/cobrar/', ventas_views.cobrar_venta, name='cobrar_venta'),
 ]

@@ -1,81 +1,166 @@
-<h1>Nueva venta</h1>
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Punto de venta | Global Business{% endblock %}
+{% block seccion %}Punto de venta{% endblock %}
 
-{% if messages %}
-  <ul>
-    {% for m in messages %}<li>{{ m }}</li>{% endfor %}
-  </ul>
-{% endif %}
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Punto de venta</h1>
+    <p class="sub">Registra una venta nueva.</p>
+  </div>
+</div>
 
-<form method="get">
-  <input type="text" name="q" value="{{ busqueda }}" placeholder="Buscar producto o servicio">
-  <button type="submit">Buscar</button>
-</form>
+<section class="tarjetas">
+  <article class="tarjeta-dato mini">
+    <div class="icono verde"><i class="fa-solid fa-money-bill-wave"></i></div>
+    <div><span class="etiqueta">Ventas de hoy</span><strong>${{ vendido_hoy|floatformat:2 }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono azul"><i class="fa-solid fa-receipt"></i></div>
+    <div><span class="etiqueta">Ventas realizadas hoy</span><strong>{{ num_ventas_hoy }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono morado"><i class="fa-solid fa-boxes-stacked"></i></div>
+    <div><span class="etiqueta">Productos vendidos hoy</span><strong>{{ productos_vendidos|floatformat:"-2" }}</strong></div>
+  </article>
+</section>
 
-<h2>Productos</h2>
-<table border="1">
-  {% for p in productos %}
-    <tr>
-      <td>{{ p.nombre }}</td>
-      <td>${{ p.precio_venta }}</td>
-      <td>Existencias: {{ p.existencias }}</td>
-      <td>
-        <form method="post" action="{% url 'agregar_al_carrito' %}">
-          {% csrf_token %}
-          <input type="hidden" name="tipo" value="producto">
-          <input type="hidden" name="id" value="{{ p.id }}">
-          <input type="number" name="cantidad" value="1" min="0.01" step="0.01">
-          <button type="submit">Agregar</button>
-        </form>
-      </td>
-    </tr>
-  {% empty %}
-    <tr><td>Sin resultados.</td></tr>
-  {% endfor %}
-</table>
+<div class="pos">
 
-<h2>Servicios</h2>
-<table border="1">
-  {% for s in servicios %}
-    <tr>
-      <td>{{ s.nombre }}</td>
-      <td>${{ s.precio }}</td>
-      <td>
-        <form method="post" action="{% url 'agregar_al_carrito' %}">
-          {% csrf_token %}
-          <input type="hidden" name="tipo" value="servicio">
-          <input type="hidden" name="id" value="{{ s.id }}">
-          <input type="number" name="cantidad" value="1" min="0.01" step="0.01">
-          <button type="submit">Agregar</button>
-        </form>
-      </td>
-    </tr>
-  {% empty %}
-    <tr><td>Sin resultados.</td></tr>
-  {% endfor %}
-</table>
+  <div class="panel catalogo">
+    <h2>Catálogo</h2>
+    <form method="get" class="buscador">
+      <input type="text" name="q" value="{{ busqueda }}" placeholder="Buscar producto o servicio...">
+    </form>
 
-<h2>Carrito</h2>
-<table border="1">
-  {% for r in renglones %}
-    <tr>
-      <td>{{ r.nombre }}</td>
-      <td>{{ r.cantidad }} × ${{ r.precio }}</td>
-      <td>${{ r.subtotal }}</td>
-      <td>
+    <h3 class="subtitulo-panel">Productos</h3>
+    <table>
+      <thead>
+        <tr><th>Producto</th><th>Precio</th><th>Existencias</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for p in productos %}
+        <tr>
+          <td><strong>{{ p.nombre }}</strong>{% if p.codigo %}<br><small class="gris">{{ p.codigo }}</small>{% endif %}</td>
+          <td>${{ p.precio_venta|floatformat:2 }}</td>
+          <td>{{ p.existencias|floatformat:"-2" }} {{ p.unidad_venta }}</td>
+          <td>
+            {% if p.existencias > 0 %}
+            {% with u=p.unidad_venta|lower %}
+            <form method="post" action="{% url 'agregar_al_carrito' %}" class="agregar-form">
+              {% csrf_token %}
+              <input type="hidden" name="tipo" value="producto">
+              <input type="hidden" name="id" value="{{ p.id }}">
+              <input type="number" name="cantidad" value="1" class="cant" autocomplete="off"
+                     min="{% if u == 'unidad' or u == 'pieza' %}1{% else %}0.01{% endif %}"
+                     step="{% if u == 'unidad' or u == 'pieza' %}1{% else %}0.01{% endif %}">
+              <button type="submit" class="boton-chico verde">Agregar</button>
+            </form>
+            {% endwith %}
+            {% else %}
+            <span class="badge cancelada">Agotado</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="vacio">No hay productos{% if busqueda %} que coincidan{% endif %}.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3 class="subtitulo-panel">Servicios</h3>
+    <table>
+      <thead>
+        <tr><th>Servicio</th><th>Precio</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for s in servicios %}
+        <tr>
+          <td><strong>{{ s.nombre }}</strong></td>
+          <td>${{ s.precio|floatformat:2 }}</td>
+          <td>
+            <form method="post" action="{% url 'agregar_al_carrito' %}" class="agregar-form">
+              {% csrf_token %}
+              <input type="hidden" name="tipo" value="servicio">
+              <input type="hidden" name="id" value="{{ s.id }}">
+              <input type="number" name="cantidad" value="1" class="cant" autocomplete="off" min="1" step="1">
+              <button type="submit" class="boton-chico verde">Agregar</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3" class="vacio">No hay servicios{% if busqueda %} que coincidan{% endif %}.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="panel ticket">
+    <h2>Venta actual</h2>
+
+    {% for r in renglones %}
+    <div class="linea">
+      <div>
+        <strong>{{ r.nombre }}</strong>
+        <small>{{ r.cantidad|floatformat:"-2" }} × ${{ r.precio|floatformat:2 }}</small>
+      </div>
+      <div class="linea-derecha">
+        <strong>${{ r.subtotal|floatformat:2 }}</strong>
         <form method="post" action="{% url 'quitar_del_carrito' r.indice %}">
           {% csrf_token %}
-          <button type="submit">Quitar</button>
+          <button type="submit" class="icono-boton" title="Quitar"><i class="fa-solid fa-xmark"></i></button>
         </form>
-      </td>
-    </tr>
-  {% empty %}
-    <tr><td>Tu carrito está vacío.</td></tr>
-  {% endfor %}
-</table>
+      </div>
+    </div>
+    {% empty %}
+    <p class="vacio">Aún no hay artículos en la venta.</p>
+    {% endfor %}
 
-<p><strong>Total: ${{ total }}</strong></p>
+    <div class="total-venta">
+      <span>Total</span>
+      <strong>${{ total|floatformat:2 }}</strong>
+    </div>
 
-<a href="{% url 'inicio' %}">Volver al inicio</a>
-<input type="number" name="cantidad" value="1" autocomplete="off"
-       min="{% if p.unidad_venta == 'Unidad' %}1{% else %}0.01{% endif %}"
-       step="{% if p.unidad_venta == 'Unidad' %}1{% else %}0.01{% endif %}">
+    <form method="post" action="{% url 'cobrar_venta' %}" class="cobro" id="form-cobro"
+          data-total="{{ total|stringformat:'f' }}">
+      {% csrf_token %}
+
+      <div class="campo">
+        <label for="id_cliente">Cliente</label>
+        <select name="cliente" id="id_cliente">
+          <option value="">Cliente general</option>
+          {% for c in clientes %}<option value="{{ c.pk }}">{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="id_metodo">Método de pago *</label>
+        <select name="metodo_pago" id="id_metodo" required>
+          <option value="">Seleccionar método</option>
+          {% for m in metodos %}<option value="{{ m.pk }}">{{ m.nombre }}</option>{% endfor %}
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="id_monto">Monto recibido</label>
+        <input type="number" name="monto_recibido" id="id_monto" min="0" step="0.01"
+               placeholder="0.00" autocomplete="off">
+        <p class="msg-error" id="aviso-monto" hidden>El monto recibido es menor al total.</p>
+      </div>
+
+      <div class="cambio-fila">
+        <span>Cambio a devolver</span>
+        <strong id="cambio">$0.00</strong>
+      </div>
+
+      <button type="submit" class="boton ancho-total" {% if not renglones %}disabled{% endif %}>
+        <i class="fa-solid fa-cash-register"></i> Cobrar
+      </button>
+    </form>
+  </aside>
+
+</div>
+
+<script src="{% static 'js/cobro.js' %}"></script>
+{% endblock %}

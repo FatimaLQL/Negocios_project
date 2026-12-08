@@ -137,3 +137,39 @@ button.boton { border: none; cursor: pointer; font-family: inherit; }
 .boton-chico { padding: 6px 12px; background: #fff; color: #1f2d33; border: 1px solid #dfe6e9;
   border-radius: 8px; cursor: pointer; font-size: 13px; font-family: inherit; }
 .boton-chico:hover { background: #f3f6f7; }
+.pos { display: grid; grid-template-columns: 1fr 380px; gap: 18px; align-items: start; }
+.catalogo { max-height: 70vh; overflow-y: auto; }
+.catalogo h2, .ticket h2 { margin: 0 0 14px; font-size: 16px; }
+.subtitulo-panel { margin: 18px 0 8px; font-size: 12px; color: #6b7b82;
+  text-transform: uppercase; letter-spacing: .5px; }
+.gris { color: #6b7b82; }
+
+.agregar-form { display: flex; gap: 6px; align-items: center; margin: 0; }
+.cant { width: 76px; padding: 7px 8px; border: 1px solid #dfe6e9; border-radius: 8px; font-size: 13px; }
+.boton-chico.verde { background: #1a8f7e; color: #fff; border-color: #1a8f7e; }
+.boton-chico.verde:hover { background: #157a6b; }
+
+.ticket { position: sticky; top: 16px; }
+.linea { display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; padding: 10px 0; border-bottom: 1px solid #eef2f3; }
+.linea small { display: block; color: #6b7b82; font-size: 12px; margin-top: 2px; }
+.linea form { margin: 0; }
+.linea-derecha { display: flex; align-items: center; gap: 10px; }
+.total-venta { display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 0 4px; font-size: 14px; }
+.total-venta strong { font-size: 26px; }
+.boton.ancho-total { width: 100%; text-align: center; margin-top: 12px; }
+.boton[disabled] { opacity: .5; cursor: not-allowed; }
+
+@media (max-width: 1000px) {
+  .pos { grid-template-columns: 1fr; }
+  .ticket { position: static; }
+}
+
+.cobro { margin-top: 16px; padding-top: 6px; border-top: 1px solid #eef2f3; }
+.cobro .campo { margin-top: 12px; }
+.cambio-fila { display: flex; justify-content: space-between; align-items: center;
+  margin: 16px 0 0; font-size: 14px; }
+.cambio-fila strong { font-size: 18px; color: #157a6b; }
+
+
