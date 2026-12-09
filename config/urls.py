@@ -22,6 +22,8 @@ from inventario.views import (
     productos_desactivados, reactivar_producto)
 from ventas import views as ventas_views
 from cuentas.views import inicio, registro
+from contactos.views import (
+    editar_cliente, eliminar_cliente, lista_clientes, nuevo_cliente)
 
 
 from cuentas.views import inicio
@@ -42,4 +44,9 @@ urlpatterns = [
     path('productos/desactivados/', productos_desactivados, name='productos_desactivados'),
     path('productos/<int:pk>/reactivar/', reactivar_producto, name='reactivar_producto'),
     path('ventas/cobrar/', ventas_views.cobrar_venta, name='cobrar_venta'),
+        path('clientes/', lista_clientes, name='clientes'),
+    path('clientes/nuevo/', nuevo_cliente, name='nuevo_cliente'),
+    path('clientes/<int:pk>/editar/', editar_cliente, name='editar_cliente'),
+    path('clientes/<int:pk>/eliminar/', eliminar_cliente, name='eliminar_cliente'),
+    
 ]

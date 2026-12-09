@@ -1,0 +1,16 @@
+<div class="modal-cabecera">
+  <h2>Eliminar cliente</h2>
+  <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">&times;</button>
+</div>
+
+<form method="post" action="{{ request.path }}" data-modal-form>
+  {% csrf_token %}
+  <p class="confirmar-texto">
+    ¿Seguro que quieres eliminar a <strong>{{ cliente }}</strong>?
+    Esta acción no se puede deshacer. Si ya tiene ventas o cotizaciones, no se podrá eliminar.
+  </p>
+  <div class="botones">
+    <button type="button" class="boton gris" data-cerrar>Cancelar</button>
+    <button type="submit" class="boton rojo">Eliminar</button>
+  </div>
+</form>

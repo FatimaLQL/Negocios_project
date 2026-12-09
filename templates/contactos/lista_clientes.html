@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Clientes | Global Business{% endblock %}
+{% block seccion %}Clientes{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Clientes</h1>
+    <p class="sub">Administra la información de tus clientes.</p>
+  </div>
+  <a href="{% url 'nuevo_cliente' %}" class="boton" data-modal><i class="fa-solid fa-plus"></i> Nuevo cliente</a>
+</div>
+
+<section class="tarjetas">
+  <article class="tarjeta-dato mini">
+    <div class="icono morado"><i class="fa-solid fa-user-group"></i></div>
+    <div><span class="etiqueta">Total de clientes</span><strong>{{ total }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono verde"><i class="fa-solid fa-user-plus"></i></div>
+    <div><span class="etiqueta">Nuevos este mes</span><strong>{{ nuevos_mes }}</strong></div>
+  </article>
+</section>
+
+<div class="panel">
+  <form method="get" class="buscador">
+    <input type="text" name="q" value="{{ buscar }}" placeholder="Buscar por nombre, teléfono o correo...">
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Cliente</th><th>Teléfono</th><th>Correo</th><th>Dirección</th>
+        <th>Compras</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in clientes %}
+      <tr>
+        <td>
+          <div class="celda-cliente">
+            <span class="avatar-chico">{{ c.nombre|slice:":1"|upper }}</span>
+            <strong>{{ c }}</strong>
+          </div>
+        </td>
+        <td>{{ c.telefono|default:'-' }}</td>
+        <td>{{ c.correo|default:'-' }}</td>
+        <td>{{ c.direccion|default:'-' }}</td>
+        <td><span class="badge neutro">{{ c.num_compras }}</span></td>
+        <td class="acciones">
+          <a href="{% url 'editar_cliente' c.pk %}" class="icono-boton" title="Editar" data-modal><i class="fa-solid fa-pen"></i></a>
+          <a href="{% url 'eliminar_cliente' c.pk %}" class="icono-boton peligro" title="Eliminar" data-modal><i class="fa-solid fa-trash"></i></a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" class="vacio">
+          No hay clientes{% if buscar %} que coincidan con la búsqueda{% endif %}.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

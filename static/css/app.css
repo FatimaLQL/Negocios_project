@@ -171,5 +171,10 @@ button.boton { border: none; cursor: pointer; font-family: inherit; }
 .cambio-fila { display: flex; justify-content: space-between; align-items: center;
   margin: 16px 0 0; font-size: 14px; }
 .cambio-fila strong { font-size: 18px; color: #157a6b; }
-
+.celda-cliente { display: flex; align-items: center; gap: 10px; }
+.avatar-chico { width: 34px; height: 34px; border-radius: 50%; background: #dff3ee;
+  color: #157a6b; display: inline-flex; align-items: center; justify-content: center;
+  font-weight: bold; font-size: 13px; flex-shrink: 0; }
+.badge.neutro { background: #eef2f3; color: #3a4a50; }
+.icono-boton.peligro:hover { background: #fde4e2; color: #b3261e; border-color: #f3c5c1; }
 

@@ -29,7 +29,8 @@
       {% if user.is_superuser or user.rol.nombre == 'Administrador' %}
       <a href="#"><i class="fa-solid fa-warehouse"></i> Inventario</a>
       {% endif %}
-      <a href="#"><i class="fa-solid fa-user-group"></i> Clientes</a>
+      <a href="{% url 'clientes' %}" class="{% if request.resolver_match.url_name == 'clientes' %}activo{% endif %}">
+      <i class="fa-solid fa-user-group"></i> Clientes</a>
       {% if user.is_superuser or user.rol.nombre == 'Administrador' %}
       <a href="#"><i class="fa-solid fa-truck"></i> Proveedores</a>
       <a href="#"><i class="fa-solid fa-screwdriver-wrench"></i> Servicios</a>
