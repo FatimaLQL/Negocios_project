@@ -1,0 +1,17 @@
+<div class="modal-cabecera">
+  <h2>Marcar como no disponible</h2>
+  <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">&times;</button>
+</div>
+
+<form method="post" action="{{ request.path }}" data-modal-form>
+  {% csrf_token %}
+  <p class="confirmar-texto">
+    ¿Seguro que quieres marcar <strong>{{ servicio.nombre }}</strong> como no disponible?
+    Dejará de aparecer en el Punto de venta, pero se conserva en tu lista y en tus ventas anteriores.
+    Puedes reactivarlo cuando quieras.
+  </p>
+  <div class="botones">
+    <button type="button" class="boton gris" data-cerrar>Cancelar</button>
+    <button type="submit" class="boton rojo">Desactivar</button>
+  </div>
+</form>

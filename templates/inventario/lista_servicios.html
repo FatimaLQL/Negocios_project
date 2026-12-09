@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Servicios | Global Business{% endblock %}
+{% block seccion %}Servicios{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Servicios</h1>
+    <p class="sub">Administra los servicios que ofrece tu negocio.</p>
+  </div>
+  <a href="{% url 'nuevo_servicio' %}" class="boton" data-modal><i class="fa-solid fa-plus"></i> Nuevo servicio</a>
+</div>
+
+<section class="tarjetas">
+  <article class="tarjeta-dato mini">
+    <div class="icono azul"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+    <div><span class="etiqueta">Total de servicios</span><strong>{{ total }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono verde"><i class="fa-solid fa-circle-check"></i></div>
+    <div><span class="etiqueta">Disponibles</span><strong>{{ total_disponibles }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono naranja"><i class="fa-solid fa-box-archive"></i></div>
+    <div><span class="etiqueta">No disponibles</span><strong>{{ total_no_disponibles }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono morado"><i class="fa-solid fa-tag"></i></div>
+    <div><span class="etiqueta">Precio promedio</span><strong>${{ precio_promedio|floatformat:2 }}</strong></div>
+  </article>
+</section>
+
+<div class="panel">
+  <form method="get" class="buscador">
+    <input type="text" name="q" value="{{ buscar }}" placeholder="Buscar por nombre, descripción o categoría...">
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Servicio</th><th>Categoría</th><th>Descripción</th><th>Precio</th>
+        <th>Estado</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in servicios %}
+      <tr class="{% if not s.disponible %}fila-inactiva{% endif %}">
+        <td>
+          <div class="celda-cliente">
+            <span class="avatar-chico"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+            <strong>{{ s.nombre }}</strong>
+          </div>
+        </td>
+        <td>{{ s.categoria|default:'Sin categoría' }}</td>
+        <td>{{ s.descripcion|truncatechars:60|default:'-' }}</td>
+        <td>${{ s.precio|floatformat:2 }}</td>
+        <td>
+          {% if s.disponible %}<span class="badge activo">Disponible</span>
+          {% else %}<span class="badge inactivo">No disponible</span>{% endif %}
+        </td>
+        <td class="acciones">
+          <a href="{% url 'editar_servicio' s.pk %}" class="icono-boton" title="Editar" data-modal><i class="fa-solid fa-pen"></i></a>
+          {% if s.disponible %}
+          <a href="{% url 'desactivar_servicio' s.pk %}" class="icono-boton" title="Marcar como no disponible" data-modal><i class="fa-solid fa-ban"></i></a>
+          {% else %}
+          <form method="post" action="{% url 'reactivar_servicio' s.pk %}" class="form-inline">
+            {% csrf_token %}
+            <button type="submit" class="boton-chico"><i class="fa-solid fa-rotate-left"></i> Reactivar</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" class="vacio">
+          No hay servicios{% if buscar %} que coincidan con la búsqueda{% endif %}.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
