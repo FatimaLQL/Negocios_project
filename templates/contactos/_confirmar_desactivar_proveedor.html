@@ -1,0 +1,17 @@
+<div class="modal-cabecera">
+  <h2>Desactivar proveedor</h2>
+  <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">&times;</button>
+</div>
+
+<form method="post" action="{{ request.path }}" data-modal-form>
+  {% csrf_token %}
+  <p class="confirmar-texto">
+    ¿Seguro que quieres desactivar a <strong>{{ proveedor.nombre }}</strong>?
+    Seguirá en tu lista como desactivado y se conservan los productos que surte.
+    Puedes reactivarlo cuando quieras.
+  </p>
+  <div class="botones">
+    <button type="button" class="boton gris" data-cerrar>Cancelar</button>
+    <button type="submit" class="boton rojo">Desactivar</button>
+  </div>
+</form>

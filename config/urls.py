@@ -23,7 +23,9 @@ from inventario.views import (
 from ventas import views as ventas_views
 from cuentas.views import inicio, registro
 from contactos.views import (
-    editar_cliente, eliminar_cliente, lista_clientes, nuevo_cliente)
+    desactivar_proveedor, editar_cliente, editar_proveedor, eliminar_cliente,
+    lista_clientes, lista_proveedores, nuevo_cliente, nuevo_proveedor,
+    reactivar_proveedor)
 
 
 from cuentas.views import inicio
@@ -44,9 +46,14 @@ urlpatterns = [
     path('productos/desactivados/', productos_desactivados, name='productos_desactivados'),
     path('productos/<int:pk>/reactivar/', reactivar_producto, name='reactivar_producto'),
     path('ventas/cobrar/', ventas_views.cobrar_venta, name='cobrar_venta'),
-        path('clientes/', lista_clientes, name='clientes'),
+    path('clientes/', lista_clientes, name='clientes'),
     path('clientes/nuevo/', nuevo_cliente, name='nuevo_cliente'),
     path('clientes/<int:pk>/editar/', editar_cliente, name='editar_cliente'),
     path('clientes/<int:pk>/eliminar/', eliminar_cliente, name='eliminar_cliente'),
+        path('proveedores/', lista_proveedores, name='proveedores'),
+    path('proveedores/nuevo/', nuevo_proveedor, name='nuevo_proveedor'),
+    path('proveedores/<int:pk>/editar/', editar_proveedor, name='editar_proveedor'),
+    path('proveedores/<int:pk>/desactivar/', desactivar_proveedor, name='desactivar_proveedor'),
+    path('proveedores/<int:pk>/reactivar/', reactivar_proveedor, name='reactivar_proveedor'),
     
 ]
