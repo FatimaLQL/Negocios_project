@@ -10,6 +10,12 @@
   <div><small>Elaboró</small>{{ c.usuario.get_full_name|default:c.usuario.username }}</div>
 </div>
 
+{% with venta=c.venta_set.first %}
+{% if venta %}
+<p class="nota-venta">Convertida en la venta <strong>#V{{ venta.folio }}</strong>.</p>
+{% endif %}
+{% endwith %}
+
 <table>
   <thead>
     <tr><th>Artículo</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr>
@@ -32,5 +38,21 @@
 </div>
 
 <div class="botones">
-  <button type="button" class="boton gris" data-cerrar>Cerrar</button>
+  {% if c.estado == 'pendiente' or c.estado == 'aceptada' %}
+    <form method="post" action="{% url 'cambiar_estado_cotizacion' c.pk %}" class="form-inline">
+      {% csrf_token %}
+      <input type="hidden" name="estado" value="rechazada">
+      <button type="submit" class="boton gris">Rechazar</button>
+    </form>
+    {% if c.estado == 'pendiente' %}
+    <form method="post" action="{% url 'cambiar_estado_cotizacion' c.pk %}" class="form-inline">
+      {% csrf_token %}
+      <input type="hidden" name="estado" value="aceptada">
+      <button type="submit" class="boton gris">Aceptar</button>
+    </form>
+    {% endif %}
+    <a href="{% url 'convertir_cotizacion' c.pk %}" class="boton" data-modal>Convertir en venta</a>
+  {% else %}
+    <button type="button" class="boton gris" data-cerrar>Cerrar</button>
+  {% endif %}
 </div>

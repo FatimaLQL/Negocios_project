@@ -8,7 +8,7 @@
       .then(function (r) { return r.text(); })
       .then(function (html) {
         contenido.innerHTML = html;
-        modal.showModal();
+        if (!modal.open) { modal.showModal(); }
       });
   }
 

@@ -13,7 +13,8 @@ class ErrorDeVenta(Exception):
 
 
 @transaction.atomic
-def registrar_venta(*, negocio, usuario, metodo_pago, items, cliente=None, monto_recibido=None):
+def registrar_venta(*, negocio, usuario, metodo_pago, items, cliente=None,
+                    monto_recibido=None, cotizacion=None):  # NUEVO: cotizacion
     if not items:
         raise ErrorDeVenta('La venta no tiene productos ni servicios.')
 
@@ -31,6 +32,11 @@ def registrar_venta(*, negocio, usuario, metodo_pago, items, cliente=None, monto
         if cantidad <= 0:
             raise ErrorDeVenta('La cantidad debe ser mayor que cero.')
 
+        # NUEVO: si el artículo trae un precio (viene de una cotización), se respeta
+        precio_pactado = item.get('precio')
+        if precio_pactado is not None:
+            precio_pactado = Decimal(str(precio_pactado))
+
         if item.get('producto_id'):
             producto = (
                 Producto.objects.select_for_update()
@@ -42,13 +48,14 @@ def registrar_venta(*, negocio, usuario, metodo_pago, items, cliente=None, monto
             if producto.existencias < cantidad:
                 raise ErrorDeVenta(f'No hay existencias suficientes de {producto.nombre}.')
 
+            precio = precio_pactado if precio_pactado is not None else producto.precio_venta
             producto.existencias -= cantidad
             producto.save(update_fields=['existencias'])
             salidas.append((producto, cantidad))
             renglones.append(
-                DetalleVenta(producto=producto, cantidad=cantidad, precio_unitario=producto.precio_venta)
+                DetalleVenta(producto=producto, cantidad=cantidad, precio_unitario=precio)
             )
-            total += producto.precio_venta * cantidad
+            total += precio * cantidad
 
         else:
             servicio = Servicio.objects.filter(
@@ -57,10 +64,11 @@ def registrar_venta(*, negocio, usuario, metodo_pago, items, cliente=None, monto
             if servicio is None:
                 raise ErrorDeVenta('Uno de los servicios no existe o no está disponible.')
 
+            precio = precio_pactado if precio_pactado is not None else servicio.precio
             renglones.append(
-                DetalleVenta(servicio=servicio, cantidad=cantidad, precio_unitario=servicio.precio)
+                DetalleVenta(servicio=servicio, cantidad=cantidad, precio_unitario=precio)
             )
-            total += servicio.precio * cantidad
+            total += precio * cantidad
 
     cambio = None
     if monto_recibido is not None:
@@ -71,6 +79,7 @@ def registrar_venta(*, negocio, usuario, metodo_pago, items, cliente=None, monto
 
     venta = Venta.objects.create(
         negocio=negocio, folio=folio, usuario=usuario, cliente=cliente,
+        cotizacion=cotizacion,  # NUEVO
         metodo_pago=metodo_pago, total=total, monto_recibido=monto_recibido, cambio=cambio,
     )
     for renglon in renglones:

@@ -19,6 +19,9 @@ from inventario.views_servicios import (
     reactivar_servicio)
 from ventas import views as ventas_views
 from ventas import views_cotizaciones as cot_views
+from ventas import views_conversion as conv_views
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -75,4 +78,6 @@ urlpatterns = [
     path('cotizaciones/carrito/quitar/<int:indice>/', cot_views.quitar_de_cotizacion, name='quitar_de_cotizacion'),
     path('cotizaciones/guardar/', cot_views.guardar_cotizacion, name='guardar_cotizacion'),
     path('cotizaciones/<int:pk>/', cot_views.detalle_cotizacion, name='detalle_cotizacion'),
+    path('cotizaciones/<int:pk>/estado/', conv_views.cambiar_estado_cotizacion, name='cambiar_estado_cotizacion'),
+    path('cotizaciones/<int:pk>/convertir/', conv_views.convertir_cotizacion, name='convertir_cotizacion'),
 ]

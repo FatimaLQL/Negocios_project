@@ -1,0 +1,55 @@
+<div class="modal-cabecera">
+  <h2>Convertir en venta</h2>
+  <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">&times;</button>
+</div>
+
+<p class="confirmar-texto">
+  Cotización <strong>#C{{ c.pk }}</strong> · {{ c.cliente|default:'Cliente general' }}
+</p>
+
+<table>
+  <thead>
+    <tr><th>Artículo</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr>
+  </thead>
+  <tbody>
+    {% for r in renglones %}
+    <tr>
+      <td><strong>{{ r.nombre }}</strong></td>
+      <td>{{ r.cantidad|floatformat:"-2" }}</td>
+      <td>${{ r.precio|floatformat:2 }}</td>
+      <td>${{ r.subtotal|floatformat:2 }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="total-detalle">
+  <span>Total a cobrar</span>
+  <strong>${{ c.total|floatformat:2 }}</strong>
+</div>
+
+<form method="post" action="{{ request.path }}" class="formulario" data-modal-form>
+  {% csrf_token %}
+  {% if error %}<p class="msg-error aviso-error">{{ error }}</p>{% endif %}
+  <div class="campos">
+    <div class="campo">
+      <label for="id_metodo_pago">Método de pago *</label>
+      <select name="metodo_pago" id="id_metodo_pago" required>
+        <option value="">Seleccionar método</option>
+        {% for m in metodos %}
+        <option value="{{ m.pk }}" {% if metodo_sel == m.pk|stringformat:'s' %}selected{% endif %}>{{ m.nombre }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="campo">
+      <label for="id_monto_recibido">Monto recibido</label>
+      <input type="number" name="monto_recibido" id="id_monto_recibido" min="0" step="0.01"
+             value="{{ monto }}" placeholder="0.00" autocomplete="off">
+    </div>
+    <p class="nota-form">Se descuentan las existencias de los productos y se respetan los precios de la cotización.</p>
+  </div>
+  <div class="botones">
+    <button type="button" class="boton gris" data-cerrar>Cancelar</button>
+    <button type="submit" class="boton"><i class="fa-solid fa-cash-register"></i> Cobrar y convertir</button>
+  </div>
+</form>
