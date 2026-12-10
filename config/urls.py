@@ -29,6 +29,9 @@ from contactos.views import (
 from inventario.views_servicios import (
     desactivar_servicio, editar_servicio, lista_servicios, nuevo_servicio,
     reactivar_servicio)
+from cuentas.views_usuarios import (
+    desactivar_usuario, editar_usuario, lista_usuarios, nuevo_usuario,
+    reactivar_usuario)
 
 
 from cuentas.views import inicio
@@ -62,4 +65,10 @@ urlpatterns = [
     path('servicios/<int:pk>/editar/', editar_servicio, name='editar_servicio'),
     path('servicios/<int:pk>/desactivar/', desactivar_servicio, name='desactivar_servicio'),
     path('servicios/<int:pk>/reactivar/', reactivar_servicio, name='reactivar_servicio'),
+        path('usuarios/', lista_usuarios, name='usuarios'),
+    path('usuarios/nuevo/', nuevo_usuario, name='nuevo_usuario'),
+    path('usuarios/<int:pk>/editar/', editar_usuario, name='editar_usuario'),
+    path('usuarios/<int:pk>/desactivar/', desactivar_usuario, name='desactivar_usuario'),
+    path('usuarios/<int:pk>/reactivar/', reactivar_usuario, name='reactivar_usuario'),
+    
 ]

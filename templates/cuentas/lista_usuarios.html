@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Usuarios | Global Business{% endblock %}
+{% block seccion %}Usuarios{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Usuarios</h1>
+    <p class="sub">Administra quién puede entrar al sistema de tu negocio.</p>
+  </div>
+  <a href="{% url 'nuevo_usuario' %}" class="boton" data-modal><i class="fa-solid fa-plus"></i> Nuevo usuario</a>
+</div>
+
+<section class="tarjetas">
+  <article class="tarjeta-dato mini">
+    <div class="icono azul"><i class="fa-solid fa-users"></i></div>
+    <div><span class="etiqueta">Total de usuarios</span><strong>{{ total }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono verde"><i class="fa-solid fa-user-shield"></i></div>
+    <div><span class="etiqueta">Administradores</span><strong>{{ total_admins }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono morado"><i class="fa-solid fa-cash-register"></i></div>
+    <div><span class="etiqueta">Cajeros</span><strong>{{ total_cajeros }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono naranja"><i class="fa-solid fa-user-slash"></i></div>
+    <div><span class="etiqueta">Desactivados</span><strong>{{ total_inactivos }}</strong></div>
+  </article>
+</section>
+
+<div class="panel">
+  <form method="get" class="buscador">
+    <input type="text" name="q" value="{{ buscar }}" placeholder="Buscar por nombre o correo...">
+  </form>
+
+  <table>
+    <thead>
+      <tr><th>Usuario</th><th>Correo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+      {% for u in usuarios %}
+      <tr class="{% if not u.is_active %}fila-inactiva{% endif %}">
+        <td>
+          <div class="celda-cliente">
+            <span class="avatar-chico">{{ u.first_name|default:u.username|slice:":1"|upper }}</span>
+            <strong>{{ u.get_full_name|default:u.username }}{% if u == request.user %}<span class="etiqueta-tu">(tú)</span>{% endif %}</strong>
+          </div>
+        </td>
+        <td>{{ u.email|default:'-' }}</td>
+        <td>
+          {% if u.rol.nombre == 'Administrador' %}<span class="badge rol-admin">Administrador</span>
+          {% elif u.rol %}<span class="badge rol-cajero">{{ u.rol }}</span>
+          {% else %}<span class="badge neutro">Sin rol</span>{% endif %}
+        </td>
+        <td>
+          {% if u.is_active %}<span class="badge activo">Activo</span>
+          {% else %}<span class="badge inactivo">Desactivado</span>{% endif %}
+        </td>
+        <td class="acciones">
+          <a href="{% url 'editar_usuario' u.pk %}" class="icono-boton" title="Editar" data-modal><i class="fa-solid fa-pen"></i></a>
+          {% if u.is_active and u != request.user %}
+          <a href="{% url 'desactivar_usuario' u.pk %}" class="icono-boton" title="Desactivar" data-modal><i class="fa-solid fa-ban"></i></a>
+          {% elif not u.is_active %}
+          <form method="post" action="{% url 'reactivar_usuario' u.pk %}" class="form-inline">
+            {% csrf_token %}
+            <button type="submit" class="boton-chico"><i class="fa-solid fa-rotate-left"></i> Reactivar</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" class="vacio">
+          No hay usuarios{% if buscar %} que coincidan con la búsqueda{% endif %}.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

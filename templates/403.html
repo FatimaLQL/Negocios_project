@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Sin permiso | Global Business{% endblock %}
+{% block seccion %}Sin permiso{% endblock %}
+
+{% block contenido %}
+<div class="panel sin-permiso">
+  <div class="icono naranja"><i class="fa-solid fa-lock"></i></div>
+  <h1>No tienes permiso para entrar aquí</h1>
+  <p class="sub">Esta sección es solo para administradores de un negocio.</p>
+  <a href="{% url 'inicio' %}" class="boton">Volver al inicio</a>
+</div>
+{% endblock %}

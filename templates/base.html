@@ -44,7 +44,8 @@
     <p class="menu-titulo">ADMINISTRACIÓN</p>
     <nav>
       <a href="#"><i class="fa-solid fa-chart-line"></i> Reportes</a>
-      <a href="#"><i class="fa-solid fa-users-gear"></i> Usuarios</a>
+      <a href="{% url 'usuarios' %}" class="{% if request.resolver_match.url_name == 'usuarios' %}activo{% endif %}">
+      <i class="fa-solid fa-users-gear"></i> Usuarios</a>
     </nav>
     {% endif %}
 

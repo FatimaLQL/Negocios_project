@@ -1,0 +1,23 @@
+<div class="modal-cabecera">
+  <h2>{{ titulo }}</h2>
+  <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">&times;</button>
+</div>
+
+<form method="post" action="{{ request.path }}" class="formulario" data-modal-form autocomplete="off">
+  {% csrf_token %}
+  <div class="campos">
+    {% for campo in form %}
+    <div class="campo">
+      <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %} *{% endif %}</label>
+      {{ campo }}
+      {% for e in campo.errors %}<p class="msg-error">{{ e }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+    {% if editando %}<p class="nota-form">Deja la contraseña en blanco si no quieres cambiarla.</p>{% endif %}
+    {% if es_propio %}<p class="nota-form">No puedes cambiar tu propio rol.</p>{% endif %}
+  </div>
+  <div class="botones">
+    <button type="button" class="boton gris" data-cerrar>Cancelar</button>
+    <button type="submit" class="boton">Guardar</button>
+  </div>
+</form>

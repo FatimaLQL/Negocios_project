@@ -185,3 +185,11 @@ button.boton { border: none; cursor: pointer; font-family: inherit; }
 .checks label { display: flex; align-items: center; gap: 8px; margin: 0;
   padding: 5px 0; font-weight: normal; font-size: 14px; cursor: pointer; }
 .checks input { width: auto; padding: 0; margin: 0; }
+.badge.rol-admin { background: #e3ecfb; color: #2f5fb3; }
+.badge.rol-cajero { background: #ece6fa; color: #6a45c0; }
+.etiqueta-tu { margin-left: 6px; font-size: 11px; color: #6b7b82; font-weight: normal; }
+.nota-form { grid-column: 1 / -1; margin: 0; font-size: 12px; color: #6b7b82; }
+.sin-permiso { text-align: center; padding: 48px 20px; }
+.sin-permiso .icono { margin: 0 auto 14px; }
+.sin-permiso h1 { margin: 0 0 6px; font-size: 22px; }
+.sin-permiso .boton { display: inline-block; margin-top: 16px; }
