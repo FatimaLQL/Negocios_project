@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Cotizaciones | Global Business{% endblock %}
+{% block seccion %}Cotizaciones{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Cotizaciones</h1>
+    <p class="sub">Prepara presupuestos para tus clientes.</p>
+  </div>
+  <a href="{% url 'nueva_cotizacion' %}" class="boton"><i class="fa-solid fa-plus"></i> Nueva cotización</a>
+</div>
+
+<section class="tarjetas">
+  <article class="tarjeta-dato mini">
+    <div class="icono azul"><i class="fa-solid fa-file-lines"></i></div>
+    <div><span class="etiqueta">Total de cotizaciones</span><strong>{{ total }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono naranja"><i class="fa-solid fa-hourglass-half"></i></div>
+    <div><span class="etiqueta">Pendientes</span><strong>{{ total_pendientes }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono verde"><i class="fa-solid fa-circle-check"></i></div>
+    <div><span class="etiqueta">Aceptadas</span><strong>{{ total_aceptadas }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono morado"><i class="fa-solid fa-sack-dollar"></i></div>
+    <div><span class="etiqueta">Monto pendiente</span><strong>${{ monto_pendiente|floatformat:2 }}</strong></div>
+  </article>
+</section>
+
+<div class="panel">
+  <div class="filtros">
+    <a href="{% url 'cotizaciones' %}" class="{% if not estado %}activo{% endif %}">Todas</a>
+    <a href="?estado=pendiente" class="{% if estado == 'pendiente' %}activo{% endif %}">Pendientes</a>
+    <a href="?estado=aceptada" class="{% if estado == 'aceptada' %}activo{% endif %}">Aceptadas</a>
+    <a href="?estado=rechazada" class="{% if estado == 'rechazada' %}activo{% endif %}">Rechazadas</a>
+    <a href="?estado=convertida" class="{% if estado == 'convertida' %}activo{% endif %}">Convertidas</a>
+  </div>
+
+  <form method="get" class="buscador">
+    {% if estado %}<input type="hidden" name="estado" value="{{ estado }}">{% endif %}
+    <input type="text" name="q" value="{{ buscar }}" placeholder="Buscar por cliente o número (#C12)...">
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Cotización</th><th>Fecha</th><th>Cliente</th><th>Artículos</th>
+        <th>Total</th><th>Estado</th><th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in cotizaciones %}
+      <tr>
+        <td><strong>#C{{ c.pk }}</strong></td>
+        <td>{{ c.fecha|date:'d/m/Y H:i' }}</td>
+        <td>{{ c.cliente|default:'Cliente general' }}</td>
+        <td><span class="badge neutro">{{ c.num_items }}</span></td>
+        <td>${{ c.total|floatformat:2 }}</td>
+        <td><span class="badge {{ c.estado }}">{{ c.get_estado_display }}</span></td>
+        <td class="acciones">
+          <a href="{% url 'detalle_cotizacion' c.pk %}" class="icono-boton" title="Ver detalle" data-modal><i class="fa-solid fa-eye"></i></a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7" class="vacio">
+          No hay cotizaciones{% if buscar or estado %} que coincidan{% endif %}.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

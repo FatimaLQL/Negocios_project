@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block title %}Nueva cotización | Global Business{% endblock %}
+{% block seccion %}Cotizaciones{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Nueva cotización</h1>
+    <p class="sub">Agrega artículos y guarda el presupuesto. No descuenta inventario ni cobra.</p>
+  </div>
+  <a href="{% url 'cotizaciones' %}" class="boton gris"><i class="fa-solid fa-arrow-left"></i> Volver</a>
+</div>
+
+<div class="pos">
+
+  <div class="panel catalogo">
+    <h2>Catálogo</h2>
+    <form method="get" class="buscador">
+      <input type="text" name="q" value="{{ busqueda }}" placeholder="Buscar producto o servicio...">
+    </form>
+
+    <h3 class="subtitulo-panel">Productos</h3>
+    <table>
+      <thead>
+        <tr><th>Producto</th><th>Precio</th><th>Existencias</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for p in productos %}
+        <tr>
+          <td><strong>{{ p.nombre }}</strong>{% if p.codigo %}<br><small class="gris">{{ p.codigo }}</small>{% endif %}</td>
+          <td>${{ p.precio_venta|floatformat:2 }}</td>
+          <td>{{ p.existencias|floatformat:"-2" }} {{ p.unidad_venta }}</td>
+          <td>
+            {% with u=p.unidad_venta|lower %}
+            <form method="post" action="{% url 'agregar_a_cotizacion' %}" class="agregar-form">
+              {% csrf_token %}
+              <input type="hidden" name="tipo" value="producto">
+              <input type="hidden" name="id" value="{{ p.id }}">
+              <input type="number" name="cantidad" value="1" class="cant" autocomplete="off"
+                     min="{% if u == 'unidad' or u == 'pieza' %}1{% else %}0.01{% endif %}"
+                     step="{% if u == 'unidad' or u == 'pieza' %}1{% else %}0.01{% endif %}">
+              <button type="submit" class="boton-chico verde">Agregar</button>
+            </form>
+            {% endwith %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="vacio">No hay productos{% if busqueda %} que coincidan{% endif %}.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h3 class="subtitulo-panel">Servicios</h3>
+    <table>
+      <thead>
+        <tr><th>Servicio</th><th>Precio</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for s in servicios %}
+        <tr>
+          <td><strong>{{ s.nombre }}</strong></td>
+          <td>${{ s.precio|floatformat:2 }}</td>
+          <td>
+            <form method="post" action="{% url 'agregar_a_cotizacion' %}" class="agregar-form">
+              {% csrf_token %}
+              <input type="hidden" name="tipo" value="servicio">
+              <input type="hidden" name="id" value="{{ s.id }}">
+              <input type="number" name="cantidad" value="1" class="cant" autocomplete="off" min="1" step="1">
+              <button type="submit" class="boton-chico verde">Agregar</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3" class="vacio">No hay servicios{% if busqueda %} que coincidan{% endif %}.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <aside class="panel ticket">
+    <h2>Cotización actual</h2>
+
+    {% for r in renglones %}
+    <div class="linea">
+      <div>
+        <strong>{{ r.nombre }}</strong>
+        <small>{{ r.cantidad|floatformat:"-2" }} × ${{ r.precio|floatformat:2 }}</small>
+      </div>
+      <div class="linea-derecha">
+        <strong>${{ r.subtotal|floatformat:2 }}</strong>
+        <form method="post" action="{% url 'quitar_de_cotizacion' r.indice %}">
+          {% csrf_token %}
+          <button type="submit" class="icono-boton" title="Quitar"><i class="fa-solid fa-xmark"></i></button>
+        </form>
+      </div>
+    </div>
+    {% empty %}
+    <p class="vacio">Aún no hay artículos en la cotización.</p>
+    {% endfor %}
+
+    <div class="total-venta">
+      <span>Total</span>
+      <strong>${{ total|floatformat:2 }}</strong>
+    </div>
+
+    <form method="post" action="{% url 'guardar_cotizacion' %}" class="cobro">
+      {% csrf_token %}
+      <div class="campo">
+        <label for="id_cliente">Cliente</label>
+        <select name="cliente" id="id_cliente">
+          <option value="">Cliente general</option>
+          {% for c in clientes %}<option value="{{ c.pk }}">{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="boton ancho-total" {% if not renglones %}disabled{% endif %}>
+        <i class="fa-solid fa-floppy-disk"></i> Guardar cotización
+      </button>
+    </form>
+  </aside>
+
+</div>
+{% endblock %}

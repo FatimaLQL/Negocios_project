@@ -18,6 +18,7 @@ from inventario.views_servicios import (
     desactivar_servicio, editar_servicio, lista_servicios, nuevo_servicio,
     reactivar_servicio)
 from ventas import views as ventas_views
+from ventas import views_cotizaciones as cot_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -66,4 +67,12 @@ urlpatterns = [
     path('usuarios/<int:pk>/editar/', editar_usuario, name='editar_usuario'),
     path('usuarios/<int:pk>/desactivar/', desactivar_usuario, name='desactivar_usuario'),
     path('usuarios/<int:pk>/reactivar/', reactivar_usuario, name='reactivar_usuario'),
+
+        # Cotizaciones: ambos roles
+    path('cotizaciones/', cot_views.lista_cotizaciones, name='cotizaciones'),
+    path('cotizaciones/nueva/', cot_views.nueva_cotizacion, name='nueva_cotizacion'),
+    path('cotizaciones/carrito/agregar/', cot_views.agregar_a_cotizacion, name='agregar_a_cotizacion'),
+    path('cotizaciones/carrito/quitar/<int:indice>/', cot_views.quitar_de_cotizacion, name='quitar_de_cotizacion'),
+    path('cotizaciones/guardar/', cot_views.guardar_cotizacion, name='guardar_cotizacion'),
+    path('cotizaciones/<int:pk>/', cot_views.detalle_cotizacion, name='detalle_cotizacion'),
 ]

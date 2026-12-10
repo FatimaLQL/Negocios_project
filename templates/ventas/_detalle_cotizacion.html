@@ -1,0 +1,36 @@
+<div class="modal-cabecera">
+  <h2>Cotización #C{{ c.pk }}</h2>
+  <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">&times;</button>
+</div>
+
+<div class="detalle-meta">
+  <div><small>Fecha</small>{{ c.fecha|date:'d/m/Y H:i' }}</div>
+  <div><small>Estado</small><span class="badge {{ c.estado }}">{{ c.get_estado_display }}</span></div>
+  <div><small>Cliente</small>{{ c.cliente|default:'Cliente general' }}</div>
+  <div><small>Elaboró</small>{{ c.usuario.get_full_name|default:c.usuario.username }}</div>
+</div>
+
+<table>
+  <thead>
+    <tr><th>Artículo</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr>
+  </thead>
+  <tbody>
+    {% for r in renglones %}
+    <tr>
+      <td><strong>{{ r.nombre }}</strong></td>
+      <td>{{ r.cantidad|floatformat:"-2" }}</td>
+      <td>${{ r.precio|floatformat:2 }}</td>
+      <td>${{ r.subtotal|floatformat:2 }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="total-detalle">
+  <span>Total</span>
+  <strong>${{ c.total|floatformat:2 }}</strong>
+</div>
+
+<div class="botones">
+  <button type="button" class="boton gris" data-cerrar>Cerrar</button>
+</div>

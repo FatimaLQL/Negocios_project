@@ -37,7 +37,8 @@
       <a href="{% url 'servicios' %}" class="{% if request.resolver_match.url_name == 'servicios' %}activo{% endif %}">
         <i class="fa-solid fa-screwdriver-wrench"></i> Servicios</a>
       {% endif %}
-      <a href="#"><i class="fa-solid fa-file-lines"></i> Cotizaciones</a>
+      <a href="{% url 'cotizaciones' %}" class="{% if 'cotizacion' in request.resolver_match.url_name %}activo{% endif %}">
+      <i class="fa-solid fa-file-lines"></i> Cotizaciones</a>
     </nav>
 
     {% if user.is_superuser or user.rol.nombre == 'Administrador' %}
