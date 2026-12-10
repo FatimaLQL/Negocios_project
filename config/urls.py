@@ -20,6 +20,7 @@ from inventario.views_servicios import (
 from ventas import views as ventas_views
 from ventas import views_cotizaciones as cot_views
 from ventas import views_conversion as conv_views
+from inventario import views_inventario as inv_views
 
 
 
@@ -80,4 +81,9 @@ urlpatterns = [
     path('cotizaciones/<int:pk>/', cot_views.detalle_cotizacion, name='detalle_cotizacion'),
     path('cotizaciones/<int:pk>/estado/', conv_views.cambiar_estado_cotizacion, name='cambiar_estado_cotizacion'),
     path('cotizaciones/<int:pk>/convertir/', conv_views.convertir_cotizacion, name='convertir_cotizacion'),
+        #inventario para ambos roles
+    path('inventario/', inv_views.inventario, name='inventario'),
+    path('inventario/movimientos/', inv_views.movimientos, name='movimientos_inventario'),
+    path('inventario/<int:pk>/entrada/', inv_views.nuevo_movimiento, {'tipo': 'entrada'}, name='entrada_inventario'),
+    path('inventario/<int:pk>/salida/', inv_views.nuevo_movimiento, {'tipo': 'salida'}, name='salida_inventario'),
 ]

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}Movimientos de inventario | Global Business{% endblock %}
+{% block seccion %}Inventario{% endblock %}
+
+{% block contenido %}
+<div class="encabezado">
+  <div>
+    <h1>Movimientos de inventario</h1>
+    <p class="sub">Historial de entradas y salidas de mercancía.</p>
+  </div>
+  <a href="{% url 'inventario' %}" class="boton gris"><i class="fa-solid fa-arrow-left"></i> Volver al inventario</a>
+</div>
+
+<section class="tarjetas">
+  <article class="tarjeta-dato mini">
+    <div class="icono azul"><i class="fa-solid fa-clock-rotate-left"></i></div>
+    <div><span class="etiqueta">Total de movimientos</span><strong>{{ total }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono verde"><i class="fa-solid fa-arrow-down"></i></div>
+    <div><span class="etiqueta">Entradas</span><strong>{{ total_entradas }}</strong></div>
+  </article>
+  <article class="tarjeta-dato mini">
+    <div class="icono naranja"><i class="fa-solid fa-arrow-up"></i></div>
+    <div><span class="etiqueta">Salidas</span><strong>{{ total_salidas }}</strong></div>
+  </article>
+</section>
+
+<div class="panel">
+  <div class="filtros">
+    <a href="{% url 'movimientos_inventario' %}" class="{% if not tipo %}activo{% endif %}">Todos</a>
+    <a href="?tipo=entrada" class="{% if tipo == 'entrada' %}activo{% endif %}">Entradas</a>
+    <a href="?tipo=salida" class="{% if tipo == 'salida' %}activo{% endif %}">Salidas</a>
+  </div>
+
+  <form method="get" class="buscador">
+    {% if tipo %}<input type="hidden" name="tipo" value="{{ tipo }}">{% endif %}
+    <input type="text" name="q" value="{{ buscar }}" placeholder="Buscar por producto o motivo...">
+  </form>
+
+  <table>
+    <thead>
+      <tr><th>Fecha</th><th>Producto</th><th>Tipo</th><th>Cantidad</th><th>Motivo</th><th>Registró</th></tr>
+    </thead>
+    <tbody>
+      {% for m in pagina %}
+      <tr>
+        <td>{{ m.fecha|date:'d/m/Y H:i' }}</td>
+        <td><strong>{{ m.producto.nombre }}</strong></td>
+        <td><span class="badge {{ m.tipo }}">{{ m.get_tipo_display }}</span></td>
+        <td>
+          {% if m.tipo == 'entrada' %}<span class="cant-mas">+{{ m.cantidad|floatformat:"-2" }}</span>
+          {% else %}<span class="cant-menos">-{{ m.cantidad|floatformat:"-2" }}</span>{% endif %}
+          {{ m.producto.unidad_venta }}
+        </td>
+        <td>{{ m.motivo|default:'-' }}</td>
+        <td>{{ m.usuario.get_full_name|default:m.usuario.username }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" class="vacio">
+          No hay movimientos{% if buscar or tipo %} que coincidan{% endif %}.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if pagina.has_other_pages %}
+  <div class="paginacion">
+    <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+    <div>
+      {% if pagina.has_previous %}<a href="{% querystring page=pagina.previous_page_number %}" class="boton-chico">Anterior</a>{% endif %}
+      {% if pagina.has_next %}<a href="{% querystring page=pagina.next_page_number %}" class="boton-chico">Siguiente</a>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

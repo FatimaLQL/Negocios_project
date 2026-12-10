@@ -27,7 +27,8 @@
       <a href="{% url 'productos' %}" class="{% if request.resolver_match.url_name == 'productos' %}activo{% endif %}">
         <i class="fa-solid fa-box"></i> Productos</a>
       {% if user.is_superuser or user.rol.nombre == 'Administrador' %}
-      <a href="#"><i class="fa-solid fa-warehouse"></i> Inventario</a>
+      <a href="{% url 'inventario' %}" class="{% if 'inventario' in request.resolver_match.url_name %}activo{% endif %}">
+      <i class="fa-solid fa-warehouse"></i> Inventario</a>
       {% endif %}
       <a href="{% url 'clientes' %}" class="{% if request.resolver_match.url_name == 'clientes' %}activo{% endif %}">
       <i class="fa-solid fa-user-group"></i> Clientes</a>

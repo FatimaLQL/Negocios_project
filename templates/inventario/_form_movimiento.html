@@ -1,0 +1,26 @@
+<div class="modal-cabecera">
+  <h2>{{ titulo }}</h2>
+  <button type="button" class="modal-x" data-cerrar aria-label="Cerrar">&times;</button>
+</div>
+
+<p class="info-producto">
+  <strong>{{ producto.nombre }}</strong><br>
+  Existencias actuales: {{ producto.existencias|floatformat:2 }} {{ producto.unidad_venta }}
+</p>
+
+<form method="post" action="{{ request.path }}" class="formulario" data-modal-form>
+  {% csrf_token %}
+  <div class="campos">
+    {% for campo in form %}
+    <div class="campo {% if campo.name == 'motivo' %}ancho{% endif %}">
+      <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required %} *{% endif %}</label>
+      {{ campo }}
+      {% for e in campo.errors %}<p class="msg-error">{{ e }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="botones">
+    <button type="button" class="boton gris" data-cerrar>Cancelar</button>
+    <button type="submit" class="boton">{% if tipo == 'entrada' %}Registrar entrada{% else %}Registrar salida{% endif %}</button>
+  </div>
+</form>
