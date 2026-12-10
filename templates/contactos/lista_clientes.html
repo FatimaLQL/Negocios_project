@@ -49,7 +49,9 @@
         <td><span class="badge neutro">{{ c.num_compras }}</span></td>
         <td class="acciones">
           <a href="{% url 'editar_cliente' c.pk %}" class="icono-boton" title="Editar" data-modal><i class="fa-solid fa-pen"></i></a>
+          {% if user.is_superuser or user.rol.nombre == 'Administrador' %}
           <a href="{% url 'eliminar_cliente' c.pk %}" class="icono-boton peligro" title="Eliminar" data-modal><i class="fa-solid fa-trash"></i></a>
+          {% endif %}
         </td>
       </tr>
       {% empty %}

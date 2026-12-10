@@ -6,9 +6,11 @@
 <div class="encabezado">
   <div>
     <h1>Productos</h1>
-    <p class="sub">Administra los productos de tu negocio.</p>
+    <p class="sub">{% if user.is_superuser or user.rol.nombre == 'Administrador' %}Administra los productos de tu negocio.{% else %}Consulta los productos de tu negocio.{% endif %}</p>
   </div>
+  {% if user.is_superuser or user.rol.nombre == 'Administrador' %}
   <a href="{% url 'nuevo_producto' %}" class="boton" data-modal><i class="fa-solid fa-plus"></i> Nuevo producto</a>
+  {% endif %}
 </div>
 
 <section class="tarjetas">
@@ -24,10 +26,17 @@
     <div class="icono azul"><i class="fa-solid fa-triangle-exclamation"></i></div>
     <div><span class="etiqueta">Stock bajo</span><strong>{{ total_stock_bajo }}</strong></div>
   </article>
+  {% if user.is_superuser or user.rol.nombre == 'Administrador' %}
   <a href="{% url 'productos_desactivados' %}" class="tarjeta-dato mini enlace-tarjeta">
     <div class="icono azul"><i class="fa-solid fa-box-archive"></i></div>
     <div><span class="etiqueta">Productos desactivados</span><strong>{{ total_desactivados }}</strong></div>
   </a>
+  {% else %}
+  <article class="tarjeta-dato mini">
+    <div class="icono azul"><i class="fa-solid fa-box-archive"></i></div>
+    <div><span class="etiqueta">Productos desactivados</span><strong>{{ total_desactivados }}</strong></div>
+  </article>
+  {% endif %}
 </section>
 
 <div class="panel">
@@ -39,7 +48,8 @@
     <thead>
       <tr>
         <th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th>
-        <th>Existencias</th><th>Estado</th><th>Acciones</th>
+        <th>Existencias</th><th>Estado</th>
+        {% if user.is_superuser or user.rol.nombre == 'Administrador' %}<th>Acciones</th>{% endif %}
       </tr>
     </thead>
     <tbody>
@@ -54,10 +64,12 @@
           {% if p.existencias < p.stock_minimo %}<span class="badge aviso">Stock bajo</span>{% endif %}
         </td>
         <td><span class="badge activo">Activo</span></td>
+        {% if user.is_superuser or user.rol.nombre == 'Administrador' %}
         <td class="acciones">
           <a href="{% url 'editar_producto' p.pk %}" class="icono-boton" title="Editar" data-modal><i class="fa-solid fa-pen"></i></a>
           <a href="{% url 'desactivar_producto' p.pk %}" class="icono-boton" title="Desactivar" data-modal><i class="fa-solid fa-ban"></i></a>
         </td>
+        {% endif %}
       </tr>
       {% empty %}
       <tr>
